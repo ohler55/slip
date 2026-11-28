@@ -89,11 +89,10 @@ func defWos() *flavors.Flavor {
 	generic.DefClassMethod(flavor, ":has", "", hasCaller{})
 	generic.DefClassMethod(flavor, ":clear", "", clearCaller{})
 	generic.DefClassMethod(flavor, ":remove", "", removeCaller{})
+	generic.DefClassMethod(flavor, ":map", "", mapCaller{})
+	generic.DefClassMethod(flavor, ":add", "", addCaller{})
 
 	// TBD other methods
-	// - mapwos (function wos) - function take 2 args, index and value
-	// - with-wos-iterator (next wos) *forms
-	//  - next is a function that return a values of 3; has-next, index, value
 	// - wos-add (wos &rest index-values)
 	//  - index-values can be assoc or property list, detect by first value or allow a mix?
 	//  - more efficient way to bulk add data, caveat is the data has to be trusted to not have duplicate keys

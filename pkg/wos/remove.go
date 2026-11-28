@@ -54,6 +54,11 @@ func defRemove() {
 			Name: "wos-remove",
 			Args: []*slip.DocArg{
 				{
+					Name: "wos",
+					Type: "wos",
+					Text: "The _wos_ to remove a key value from.",
+				},
+				{
 					Name: "key",
 					Type: "non-negative fixnum",
 					Text: `A key to a value in the wos ordered set to remove.`,

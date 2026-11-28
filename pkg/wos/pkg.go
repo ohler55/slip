@@ -38,6 +38,8 @@ func init() {
 	defHas()
 	defSet()
 	defRemove()
+	defMap()
+	defAdd()
 
 	Pkg.Initialize(nil, &get{}) // lock it down
 	slip.AddPackage(&Pkg)

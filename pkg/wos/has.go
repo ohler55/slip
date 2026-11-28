@@ -48,6 +48,11 @@ func defHas() {
 			Name: "wos-has",
 			Args: []*slip.DocArg{
 				{
+					Name: "wos",
+					Type: "wos",
+					Text: "The _wos_ to check for _key_",
+				},
+				{
 					Name: "key",
 					Type: "non-negative fixnum",
 					Text: `A key to a value in the wos ordered set.`,

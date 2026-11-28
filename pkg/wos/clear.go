@@ -33,7 +33,14 @@ func defClear() {
 			return &f
 		},
 		&slip.FuncDoc{
-			Name:   "wos-clear",
+			Name: "wos-clear",
+			Args: []*slip.DocArg{
+				{
+					Name: "wos",
+					Type: "wos",
+					Text: "The _wos_ to clear.",
+				},
+			},
 			Return: "nil",
 			Text: `__wos-clear__ clears a wos by removing all values.
 

@@ -48,6 +48,11 @@ func defGet() {
 			Name: "wos-get",
 			Args: []*slip.DocArg{
 				{
+					Name: "wos",
+					Type: "wos",
+					Text: "The _wos_ to get a value from.",
+				},
+				{
 					Name: "key",
 					Type: "non-negative fixnum",
 					Text: `A key to a value in the wos ordered set.`,
