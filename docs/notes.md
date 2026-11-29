@@ -13,6 +13,8 @@
   - adds - populate with trusted data, i.e., no duplicates
   - get
   - set
+  - map
+  - compare hash-table, bag, and wos
 
 ---------------------
 

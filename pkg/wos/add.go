@@ -3,8 +3,6 @@
 package wos
 
 import (
-	"fmt"
-
 	"github.com/ohler55/slip"
 	"github.com/ohler55/slip/pkg/flavors"
 )
@@ -19,14 +17,12 @@ func (caller addCaller) Call(s *slip.Scope, args slip.List, depth int) slip.Obje
 }
 
 func (caller addCaller) FuncDocs() *slip.FuncDoc {
-	return &slip.FuncDoc{
-		Name: ":add",
-		Text: `Adds multiple key values to the wos.
-A number of key value combinations are accepted. The _key-values_ can be
-alternating key and value, a list of alternating key and value, multiple lists
-of key and value, or a list of lists of key value lists. The various ways of
-representing key and value pairs can be intermixed as well. Examples of
-supported representations are:
+	return &slip.FuncDoc{Name: ":add", Text: `Adds multiple key values to the wos.  A number of key value
+combinations are accepted. The _key-values_ can be alternating key and
+value, a list of alternating key and value, multiple lists of key and
+value, or a list of lists of key value lists. The various ways of
+representing key and value pairs can be intermixed as well. There must be
+no duplicate keys. Examples of supported representations are:
   2 'two 3 'three
   '(2 two) '(3 three)
   '(2 . two) '(3 . three)
@@ -70,8 +66,8 @@ func defAdd() {
 A number of key value combinations are accepted. The _key-values_ can be
 alternating key and value, a list of alternating key and value, multiple lists
 of key and value, or a list of lists of key value lists. The various ways of
-representing key and value pairs can be intermixed as well. Examples of
-supported representations are:
+representing key and value pairs can be intermixed as well. There must be no
+duplicates. Examples of supported representations are:
   2 'two 3 'three
   '(2 two) '(3 three)
   '(2 . two) '(3 . three)
@@ -104,23 +100,28 @@ func (f *add) Call(s *slip.Scope, args slip.List, depth int) slip.Object {
 }
 
 func (or ordered) add(s *slip.Scope, depth int, kvs ...slip.Object) ordered {
-	fmt.Printf("*** kvs: %T %s\n", kvs, kvs)
 	for i := 0; i < len(kvs); i++ {
 		switch kv := kvs[i].(type) {
 		case slip.Fixnum:
 			i++
-			// if len(kvs) <= i {
-			// 	slip.ErrorPanic(s, depth, "missing value for key %d", kv)
-			// }
-			// or = append(or, entry{key: uint64(kv), value: kvs[i]})
-			// fmt.Printf("*** or: %v\n", or)
+			if len(kvs) <= i {
+				slip.ErrorPanic(s, depth, "missing value for key %d", kv)
+			}
+			or = append(or, entry{key: uint64(kv), value: kvs[i]})
 		case slip.List:
-			// TBD can be a list of 2 as a cons or a list of key value
-			//  can also be pairs of key value, use this function on the list
-			// maybe call add again on anything but a cons
-
+			if len(kv) == 2 {
+				if tail, ok := kv[1].(slip.Tail); ok {
+					key, ok2 := kv[0].(slip.Fixnum)
+					if !ok2 {
+						slip.TypePanic(s, depth, "key", kv[0], "fixnum")
+					}
+					or = append(or, entry{key: uint64(key), value: tail.Value})
+					continue
+				}
+			}
+			or = or.add(s, depth, kv...)
 		default:
-			slip.TypePanic(s, depth, "key-value", kv, "fixnum", "list", "cons")
+			slip.TypePanic(s, depth, "key", kv, "fixnum")
 		}
 	}
 	or.sort()

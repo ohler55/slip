@@ -92,11 +92,6 @@ func defWos() *flavors.Flavor {
 	generic.DefClassMethod(flavor, ":map", "", mapCaller{})
 	generic.DefClassMethod(flavor, ":add", "", addCaller{})
 
-	// TBD other methods
-	// - wos-add (wos &rest index-values)
-	//  - index-values can be assoc or property list, detect by first value or allow a mix?
-	//  - more efficient way to bulk add data, caveat is the data has to be trusted to not have duplicate keys
-
 	return flavor
 }
 
