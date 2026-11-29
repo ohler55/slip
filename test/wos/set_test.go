@@ -9,7 +9,7 @@ import (
 	"github.com/ohler55/slip/sliptest"
 )
 
-func TestSet(t *testing.T) {
+func TestSetOk(t *testing.T) {
 	(&sliptest.Function{
 		Source: `(let ((wos (make-wos)))
                    (wos-set wos 3 'three)

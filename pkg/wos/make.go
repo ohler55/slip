@@ -10,7 +10,7 @@ import (
 func defMake() {
 	slip.Define(
 		func(args slip.List) slip.Object {
-			f := make{Function: slip.Function{Name: "make-wos", Args: args}}
+			f := makeWos{Function: slip.Function{Name: "make-wos", Args: args}}
 			f.Self = &f
 			return &f
 		},
@@ -24,13 +24,13 @@ func defMake() {
 		}, &Pkg)
 }
 
-// make represents the make-wos function.
-type make struct {
+// makeWos represents the make-wos function.
+type makeWos struct {
 	slip.Function
 }
 
 // Call the the function with the arguments provided.
-func (f *make) Call(s *slip.Scope, args slip.List, depth int) slip.Object {
+func (f *makeWos) Call(s *slip.Scope, args slip.List, depth int) slip.Object {
 	slip.CheckArgCount(s, depth, f, args, 0, 0)
 	self := flavor.MakeInstance().(*flavors.Instance)
 	self.Init(s, slip.List{}, depth)

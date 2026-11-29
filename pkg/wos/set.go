@@ -16,12 +16,8 @@ func (caller setCaller) Call(s *slip.Scope, args slip.List, depth int) slip.Obje
 	if !ok || key < 0 {
 		slip.TypePanic(s, depth, "key", args[0], "non-negative fixnum")
 	}
-	if e, _ := self.Any.(ordered).getEntry(uint64(key)); e != nil {
-		e.value = args[1]
-	} else {
-		self.Any = append(self.Any.(ordered), entry{key: uint64(key), value: args[1]})
-		self.Any.(ordered).sort()
-	}
+	self.Any = self.Any.(ordered).set(uint64(key), args[1])
+
 	return nil
 }
 
@@ -99,11 +95,7 @@ func (f *set) Call(s *slip.Scope, args slip.List, depth int) slip.Object {
 	if !ok || key < 0 {
 		slip.TypePanic(s, depth, "key", args[1], "non-negative fixnum")
 	}
-	if e, _ := self.Any.(ordered).getEntry(uint64(key)); e != nil {
-		e.value = args[2]
-	} else {
-		self.Any = append(self.Any.(ordered), entry{key: uint64(key), value: args[2]})
-		self.Any.(ordered).sort()
-	}
+	self.Any = self.Any.(ordered).set(uint64(key), args[2])
+
 	return nil
 }
