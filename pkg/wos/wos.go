@@ -78,7 +78,10 @@ func defWos() *flavors.Flavor {
 		slip.List{
 			slip.List{
 				slip.Symbol(":documentation"),
-				slip.String(`A wos is TBD`),
+				slip.String(`A wos is an well ordered set. It uses fixnum keys and is optimized
+for getting values and for bulk add operations. The wos-set function or :set method are
+expensive and have increased overhead as the set grows larger, Bulk add and get calls are faster
+than using a hash-table.`),
 			},
 		},
 		&Pkg,

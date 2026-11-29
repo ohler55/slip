@@ -9,6 +9,11 @@
 
 ---------------------
 - WOS
+ - implement an insert into ordered instead of append and sort for a set
+  - if key > last or key < first then no need for a sort
+  - otherwise search for either a match or the closest greater key
+   - expand ordered, copy, and set
+
  - benchmark wos vs hash-table
   - adds - populate with trusted data, i.e., no duplicates
   - get
