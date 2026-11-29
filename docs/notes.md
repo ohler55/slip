@@ -8,23 +8,6 @@
 - replace CompileWithProvenance in slap
 
 ---------------------
-- add with-package-iterator (name package-list-form &rest symbol-types)
-
-- add a fixnum sorted collection - fixnum-table fixnum-set fixnum-dict
- - fast adds
- - fast lookups
- - burn code or old provenance
- - ops
-  - clear or clr
-  - get
-  - has
-  - set or just use setf?
-  - make
-  - type check xxx-p
-  - size or count
-  - remove or rem
-
----------------------
 
 - make coverage interactive
  - functions for terminal support?

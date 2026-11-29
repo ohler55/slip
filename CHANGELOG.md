@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Added a well ordered set, WOS. It uses fixnum keys.
+
 ### Fixed
 - The `princ` function no longer quotes an empty string.
 - Panics when in a package that does not include *repl-debug* no longer exits.
