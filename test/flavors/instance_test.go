@@ -104,6 +104,11 @@ func TestInstanceMisc(t *testing.T) {
 	form := bi.LoadForm()
 	tt.Equal(t, `(let ((inst (make-instance (quote blueberry)))) (setf (slot-value inst (quote size)) "large") inst)`,
 		slip.ObjectString(form))
+
+	// _ = slip.ReadEvalString(`(setf (slot-value berry 'size) (lambda () (let ((x "large\nmedium")))))`, scope)
+	// form = bi.LoadForm()
+	// tt.Equal(t, `(let ((inst (make-instance (quote blueberry)))) (setf (slot-value inst (quote size)) "large") inst)`,
+	// 	slip.ObjectString(form))
 }
 
 func TestInstanceBoundCall(t *testing.T) {

@@ -4,6 +4,12 @@
 
 ---------------------
 
+- add :load-form method check in instance.go
+- in pp output for string \n should be real new line
+ - when in a lambda
+
+---------------------
+
 - replace ReadProv in slap
 - replace CompileWithProvenance in slap
 
