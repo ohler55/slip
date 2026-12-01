@@ -4,10 +4,6 @@
 
 ---------------------
 
-- make sure lambda is output correctly in load forms
-
----------------------
-
 - replace ReadProv in slap
 - replace CompileWithProvenance in slap
 
