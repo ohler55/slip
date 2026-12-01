@@ -4,9 +4,7 @@
 
 ---------------------
 
-- add :load-form method check in instance.go
-- in pp output for string \n should be real new line
- - when in a lambda
+- make sure lambda is output correctly in load forms
 
 ---------------------
 
