@@ -6,6 +6,7 @@ import (
 	"io"
 	"strings"
 
+	"github.com/ohler55/ojg/pretty"
 	"github.com/ohler55/ojg/sen"
 	"github.com/ohler55/slip"
 	"github.com/ohler55/slip/pkg/flavors"
@@ -50,6 +51,7 @@ nil and boolean false.`),
 	generic.DefClassMethod(flavor, ":write", "", writeCaller{})
 	generic.DefClassMethod(flavor, ":walk", "", walkCaller{})
 	generic.DefClassMethod(flavor, ":scan", "", scanCaller{})
+	generic.DefClassMethod(flavor, ":load-form", "", loadFormCaller{})
 
 	return flavor
 }
@@ -566,5 +568,23 @@ node is a branch then then value is a bag.`,
 			},
 		},
 		Return: "nil",
+	}
+}
+
+type loadFormCaller struct{}
+
+func (caller loadFormCaller) Call(s *slip.Scope, args slip.List, depth int) slip.Object {
+	obj := s.Get("self").(*flavors.Instance)
+	return slip.List{
+		slip.Symbol("make-bag"),
+		slip.String(strings.ReplaceAll(strings.ReplaceAll(pretty.SEN(obj.Any), "'", "\\'"), "\"", "'")),
+	}
+}
+
+func (caller loadFormCaller) FuncDocs() *slip.FuncDoc {
+	return &slip.FuncDoc{
+		Name:   ":load-form",
+		Text:   `Generates a form that can be used to recreate this instance.`,
+		Return: "list",
 	}
 }

@@ -54,6 +54,12 @@ type Instance interface {
 
 // InstanceLoadForm created a load form for an instance.
 func InstanceLoadForm(obj Instance) (form List) {
+	if obj.GetMethod(":load-form") != nil {
+		var ok bool
+		if form, ok = obj.Receive(NewScope(), ":load-form", List{}, 0).(List); ok {
+			return form
+		}
+	}
 	makeInstSym := Symbol("make-instance")
 	for _, h := range obj.Hierarchy() {
 		if strings.EqualFold(string(h), "condition") {

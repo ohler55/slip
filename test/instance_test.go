@@ -31,3 +31,12 @@ func TestInstanceCondition(t *testing.T) {
 
 	tt.Equal(t, `(let ((inst (make-condition (quote error)))) inst)`, slip.ObjectString(form))
 }
+
+func TestInstanceLoadFormMethod(t *testing.T) {
+	scope := slip.NewScope()
+	obj := slip.ReadEvalString(`(make-bag "{a:1 b:'22'}")`, scope).(slip.Instance)
+
+	form := slip.InstanceLoadForm(obj)
+
+	tt.Equal(t, `(make-bag "{a: 1 b: '22'}")`, slip.ObjectString(form))
+}

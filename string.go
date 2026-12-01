@@ -2,7 +2,9 @@
 
 package slip
 
-import "github.com/ohler55/ojg"
+import (
+	"unicode/utf8"
+)
 
 // StringSymbol is the symbol with a value of "string".
 const StringSymbol = Symbol("string")
@@ -25,7 +27,7 @@ func (obj String) Append(b []byte) []byte {
 // may or may not be readable.
 func (obj String) Readably(b []byte, p *Printer) []byte {
 	if p.Readably {
-		b = ojg.AppendJSONString(b, string(obj), false)
+		b = appendReadableString(b, string(obj))
 	} else {
 		b = append(b, '"')
 		b = append(b, obj...)
@@ -67,4 +69,79 @@ func (obj String) Eval(s *Scope, depth int) Object {
 // LoadForm returns a form that can be evaluated to create the object.
 func (obj String) LoadForm() Object {
 	return obj
+}
+
+const (
+	//   0123456789abcdef0123456789abcdef
+	readMap = "" +
+		`........bto.fr..................` + // 0x00
+		`oo"ooooooooooooooooooooooooooooo` + // 0x20
+		`oooooooooooooooooooooooooooo\ooo` + // 0x40
+		"ooooooooooooooooooooooooooooooo." + // 0x60
+		`88888888888888888888888888888888` + // 0x80
+		`88888888888888888888888888888888` + // 0xa0
+		`88888888888888888888888888888888` + // 0xc0
+		`88888888888888888888888888888888` //  0xe0
+)
+
+func appendReadableString(buf []byte, s string) []byte {
+	buf = append(buf, '"')
+	start := 0
+	skip := 0
+	for i, b := range []byte(s) {
+		if i < skip {
+			continue
+		}
+		c := readMap[b]
+		switch c {
+		case 'o':
+			continue
+		case '.':
+			if start < i {
+				buf = append(buf, s[start:i]...)
+			}
+			buf = append(buf, `\u00`...)
+			buf = append(buf, hexChars[(b>>4)&0x0f])
+			buf = append(buf, hexChars[b&0x0f])
+			start = i + 1
+		case '8':
+			r, cnt := utf8.DecodeRuneInString(s[i:])
+			switch r {
+			case '\u2028':
+				if start < i {
+					buf = append(buf, s[start:i]...)
+				}
+				buf = append(buf, `\u2028`...)
+				start = i + cnt
+				skip = start
+			case '\u2029':
+				if start < i {
+					buf = append(buf, s[start:i]...)
+				}
+				buf = append(buf, `\u2029`...)
+				start = i + cnt
+				skip = start
+			case utf8.RuneError:
+				if start < i {
+					buf = append(buf, s[start:i]...)
+				}
+				buf = append(buf, `\ufffd`...)
+				start = i + cnt
+				skip = start
+			default:
+				skip = i + cnt
+			}
+		default:
+			if start < i {
+				buf = append(buf, s[start:i]...)
+			}
+			buf = append(buf, '\\')
+			buf = append(buf, c)
+			start = i + 1
+		}
+	}
+	if start < len(s) {
+		buf = append(buf, s[start:]...)
+	}
+	return append(buf, '"')
 }

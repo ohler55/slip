@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `crypto-hash` now returns the digest of the data. It was returning the data
   followed by the digest of empty input.
 - `format` now handles whole number with exponent without a panic.
+- String printing with `*print-readably*` now allows `\n` to be a real
+  return character to improve load-form output.
+- Support for `:load-form` methods on flavors added and implemented in
+  the bag-flavor.
 
 ## [1.6.1] - 2026-10-25
 ### Fixed
