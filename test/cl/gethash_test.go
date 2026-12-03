@@ -29,12 +29,22 @@ func TestGethashOk(t *testing.T) {
 	}).Test(t)
 }
 
+func TestGethashDefault(t *testing.T) {
+	scope := slip.NewScope()
+	_ = slip.ReadEvalString("(setq table (make-hash-table))", scope)
+	(&sliptest.Function{
+		Scope:  scope,
+		Source: `(gethash 'a table 3)`,
+		Expect: "3, nil",
+	}).Test(t)
+}
+
 func TestGethashArgCount(t *testing.T) {
 	scope := slip.NewScope()
 	_ = slip.ReadEvalString("(setq table (make-hash-table))", scope)
 	(&sliptest.Function{
 		Scope:  scope,
-		Source: `(gethash 'a table t)`,
+		Source: `(gethash 'a table t t)`,
 		Panics: true,
 	}).Test(t)
 	(&sliptest.Function{
