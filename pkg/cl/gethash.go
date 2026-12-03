@@ -24,9 +24,15 @@ func init() {
 					Type: "hash-table",
 					Text: "The _hash-table_ to get the value associated with the _key_.",
 				},
+				{Name: "&optional"},
+				{
+					Name: "default",
+					Type: "object",
+					Text: "A default value returned if no entry was present at the _key_ slot.",
+				},
 			},
 			Return: "object, boolean",
-			Text:   `__gethash__ returns the value associated with the _key_ or _nil_ if not in the _hash-table_.`,
+			Text:   `__gethash__ returns the value associated with the _key_ or _default_ if not in the _hash-table_.`,
 			Examples: []string{
 				"(setq table (make-hash-table))",
 				"(gethash 'a table) => nil, nil",
@@ -43,7 +49,7 @@ type Gethash struct {
 
 // Call the function with the arguments provided.
 func (f *Gethash) Call(s *slip.Scope, args slip.List, depth int) (result slip.Object) {
-	slip.CheckArgCount(s, depth, f, args, 2, 2)
+	slip.CheckArgCount(s, depth, f, args, 2, 3)
 	ht, ok := args[1].(slip.HashTable)
 	if !ok {
 		slip.TypePanic(s, depth, "hash-table", args[1], "hash-table")
@@ -52,6 +58,8 @@ func (f *Gethash) Call(s *slip.Scope, args slip.List, depth int) (result slip.Ob
 	var ho slip.Object
 	if has {
 		ho = slip.True
+	} else if 2 < len(args) {
+		v = args[2]
 	}
 	return slip.Values{v, ho}
 }

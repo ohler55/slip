@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   return character to improve load-form output.
 - Support for `:load-form` methods on flavors added and implemented in
   the bag-flavor.
+- Added the missing optional argument for the `gethash` function.
 
 ## [1.6.1] - 2026-10-25
 ### Fixed
