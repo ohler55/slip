@@ -18,8 +18,13 @@ func TestInstance(t *testing.T) {
 `, scope).(slip.Instance)
 
 	form := slip.InstanceLoadForm(obj)
-
 	tt.Equal(t, `(let ((inst (make-instance (quote loaded)))) (setf (slot-value inst (quote none)) nil)
+     (setf (slot-value inst (quote size)) 3) inst)`, slip.ObjectString(form))
+
+	_ = slip.ReadEvalString(`(setf (slot-value load 'none) '(a b c))`, scope)
+
+	form = slip.InstanceLoadForm(obj)
+	tt.Equal(t, `(let ((inst (make-instance (quote loaded)))) (setf (slot-value inst (quote none)) (quote (a b c)))
      (setf (slot-value inst (quote size)) 3) inst)`, slip.ObjectString(form))
 }
 
@@ -37,6 +42,5 @@ func TestInstanceLoadFormMethod(t *testing.T) {
 	obj := slip.ReadEvalString(`(make-bag "{a:1 b:'22'}")`, scope).(slip.Instance)
 
 	form := slip.InstanceLoadForm(obj)
-
 	tt.Equal(t, `(make-bag "{a: 1 b: '22'}")`, slip.ObjectString(form))
 }
