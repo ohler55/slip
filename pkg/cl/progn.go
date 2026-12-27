@@ -9,7 +9,6 @@ import (
 func init() {
 	slip.Define(
 		func(args slip.List) slip.Object {
-			// TBD no arg eval
 			f := Progn{Function: slip.Function{Name: "progn", Args: args, SkipEval: []bool{true}}}
 			f.Self = &f
 			return &f
