@@ -89,7 +89,10 @@ func InstanceLoadForm(obj Instance) (form List) {
 			continue
 		}
 		iv, _ := obj.SlotValue(Symbol(name))
-		if iv == Unbound {
+		switch tiv := iv.(type) {
+		case Symbol, List:
+			iv = List{Symbol("quote"), tiv}
+		case unbound:
 			continue
 		}
 		form = append(form,
@@ -103,7 +106,7 @@ func InstanceLoadForm(obj Instance) (form List) {
 						Symbol(name),
 					},
 				},
-				iv, // TBD handle more complex values
+				iv,
 			},
 		)
 	}
